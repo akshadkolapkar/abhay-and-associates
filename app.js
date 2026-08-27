@@ -21,7 +21,7 @@ const GOOGLE_FORM_CONFIG = {
     scope: "entry.839337160",
     message: "entry.1065046570"
   },
-  directFormUrl: "https://forms.google.com" // Direct link for clients preferring the Google Form interface
+  directFormUrl: "https://forms.gle/kvBrKabXggHCeynU9" // Direct link for clients preferring the Google Form interface
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
     const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
     const scrolledPercent = (winScroll / height) * 100;
-    
+
     if (progressBar) {
       progressBar.style.width = scrolledPercent + '%';
     }
@@ -83,24 +83,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- Smooth 3D Perspective Tilt (ONLY for cards, NOT the contact form) ---
   const tiltElements = document.querySelectorAll('.service-card, .process-card, .stat-card, .contact-whatsapp-box');
-  
+
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     tiltElements.forEach(el => {
       el.addEventListener('mousemove', (e) => {
         const rect = el.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
-        
+
         const centerX = rect.width / 2;
         const centerY = rect.height / 2;
-        
+
         const rotateX = ((y - centerY) / centerY) * -6;
         const rotateY = ((x - centerX) / centerX) * 6;
-        
+
         el.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-5px) scale3d(1.015, 1.015, 1.015)`;
         el.style.transition = 'transform 0.1s ease-out, box-shadow 0.3s ease';
       });
-      
+
       el.addEventListener('mouseleave', () => {
         el.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0) scale3d(1, 1, 1)';
         el.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease';
@@ -172,7 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function buildGallery(filterCategory) {
     if (!galleryGrid || typeof galleryData === 'undefined') return;
     galleryGrid.innerHTML = '';
-    
+
     if (filterCategory === 'all') {
       activeFilteredData = [...galleryData];
     } else {
@@ -296,7 +296,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const hasPlus = text.includes('+');
       const hasPercent = text.includes('%');
       let count = 0;
-      const duration = 1800; 
+      const duration = 1800;
       const stepTime = 30;
       const steps = duration / stepTime;
       const increment = Math.ceil(target / steps);
@@ -345,7 +345,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const cleanScope = scope ? scope.trim() : "Interior & Furniture Project";
     const cleanMessage = message ? message.trim() : "Interested in master contracting consultation, design catalog, and quotation.";
 
-    const formattedMessage = 
+    const formattedMessage =
       `Hello ${WHATSAPP_CONFIG.companyName}!\n\n` +
       `I would like to discuss an interior design & furniture contracting project.\n\n` +
       `📋 *Client Contact Details:*\n` +
@@ -435,7 +435,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       setTimeout(() => {
         openCustomWhatsApp(leadPayload);
-        
+
         projectForm.reset();
         if (formSubmitBtn) {
           formSubmitBtn.disabled = false;
@@ -496,10 +496,10 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   const triggers = [
-    document.getElementById('floating-whatsapp-trigger'), 
-    document.getElementById('navbar-whatsapp-trigger'), 
-    document.getElementById('hero-whatsapp-trigger'), 
-    document.getElementById('contact-whatsapp-trigger'), 
+    document.getElementById('floating-whatsapp-trigger'),
+    document.getElementById('navbar-whatsapp-trigger'),
+    document.getElementById('hero-whatsapp-trigger'),
+    document.getElementById('contact-whatsapp-trigger'),
     document.getElementById('footer-whatsapp-trigger')
   ];
 
